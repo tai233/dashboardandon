@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andon Call Chungjye</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <h1>Andon Call Chungjye</h1>
+        <p data-i18n="subtitle">Gọi hỗ trợ từ các chuyền sản xuất, cập nhật liên tục</p>
+      </div>
+    </div>
+
+    <div class="filter" role="group" aria-label="Khoảng thời gian">
+      <div class="seg" id="presets">
+        <button type="button" data-p="today" data-i18n="today">Hôm nay</button>
+        <button type="button" data-p="yesterday" data-i18n="yesterday">Hôm qua</button>
+        <button type="button" data-p="week" aria-pressed="true" data-i18n="week">7 ngày</button>
+        <button type="button" data-p="month" data-i18n="month">30 ngày</button>
+      </div>
+      <label class="date"><span data-i18n="from">Từ</span> <input type="date" id="start"></label>
+      <label class="date"><span data-i18n="to">Đến</span> <input type="date" id="end"></label>
+      <div class="seg" id="langs" role="group" aria-label="Language">
+        <button type="button" data-l="vi">VI</button>
+        <button type="button" data-l="en">EN</button>
+        <button type="button" data-l="zh">中文</button>
+      </div>
+    </div>
+
+    <div class="clock">
+      <div class="time" id="clock">--:--:--</div>
+      <div class="sub"><span class="live" id="live"></span><span id="today"></span></div>
+      <div class="status" id="status" role="status" aria-live="polite">Đang tải…</div>
+    </div>
+    <div class="tick" id="tick" aria-hidden="true"></div>
+  </header>
+
+  <section class="kpis" aria-label="Chỉ số chính">
+    <article class="kpi"><span class="k-label" data-i18n="kCalls">Tổng cuộc gọi</span><b class="k-val" id="k-calls">0</b><span class="k-sub" id="k-calls-sub"></span></article>
+    <article class="kpi"><span class="k-label" data-i18n="kResp">Phản hồi trung bình</span><b class="k-val"><span id="k-resp">0</span><i data-i18n="min">phút</i></b><span class="k-sub" data-i18n="perCall">mỗi cuộc gọi</span></article>
+    <article class="kpi"><span class="k-label" data-i18n="kTop">Gọi nhiều nhất</span><b class="k-val" id="k-top">-</b><span class="k-sub" id="k-top-sub"></span></article>
+    <article class="kpi"><span class="k-label" data-i18n="kPeak">Giờ cao điểm</span><b class="k-val" id="k-peak">-</b><span class="k-sub" id="k-peak-sub"></span></article>
+    <article class="kpi"><span class="k-label" data-i18n="kRepair">Tổng thời gian sửa chữa</span><b class="k-val" id="k-repair">-</b><span class="k-sub" id="k-repair-sub"></span></article>
+  </section>
+
+  <main class="grid">
+    <section class="card" id="c-day"><h2 data-i18n="tDay">Cuộc gọi theo ngày</h2><div class="plot"></div><span class="note" hidden></span></section>
+    <section class="card" id="c-dept"><h2 data-i18n="tDept">Cuộc gọi theo bộ phận</h2><div class="plot"></div><span class="note" hidden></span></section>
+    <section class="card" id="c-resp"><h2><span data-i18n="tResp">Tổng thời gian phản hồi</span><small data-i18n="min">phút</small></h2><div class="plot"></div><span class="note" hidden></span></section>
+    <section class="card" id="c-time"><h2 data-i18n="tTime">Cuộc gọi theo giờ</h2><div class="plot"></div><span class="note" hidden></span></section>
+    <section class="card" id="c-pie"><h2 data-i18n="tPie">Sửa chữa và phản hồi</h2><div class="plot"></div><span class="note" hidden></span></section>
+    <section class="card" id="c-avg"><h2><span data-i18n="tAvg">Phản hồi và sửa chữa trung bình</span><small data-i18n="tAvgUnit">phút, 12 tháng gần nhất</small></h2><div class="plot"></div><span class="note" hidden></span></section>
+  </main>
+</div>
+
+<script src="/webjars/echarts/5.4.3/dist/echarts.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

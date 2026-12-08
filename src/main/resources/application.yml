@@ -1,0 +1,23 @@
+# ANDONG_PASS=mật_khẩu_mysql;TPM_PASS=mật_khẩu_sqlserver
+
+server:
+  port: 8082
+
+dashboard:
+  timezone: Asia/Ho_Chi_Minh
+  default-range-days: 7
+  refresh-seconds: 60
+
+datasource:
+  andong:
+    jdbc-url: "jdbc:mysql://192.168.80.19:3306/Ziiandonx_v2_config?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh"
+    username: ${ANDONG_USER:root}
+    password: ${ANDONG_PASS:}
+    maximum-pool-size: 3
+    connection-timeout: 8000
+  tpm:
+    jdbc-url: "jdbc:sqlserver://192.168.80.11:1433;databaseName=JWOfficial_TPM;encrypt=false;trustServerCertificate=true"
+    username: ${TPM_USER:tpm}
+    password: ${TPM_PASS:}
+    maximum-pool-size: 3
+    connection-timeout: 8000
